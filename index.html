@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Daily Rhythm</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(165deg, #FFF6E9 0%, #F2F7FF 48%, #FDF0F6 100%);
+    background-attachment: fixed;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #22303C;
+  }
+  #app { max-width: 680px; margin: 0 auto; padding: 22px 16px 48px; }
+  button { cursor: pointer; font-family: inherit; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #22303C; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #7A8894; margin-bottom: 4px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .edit-btn { border: 1px solid #CBD5DD; background: #fff; border-radius: 20px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: #22303C; }
+  .edit-btn.active { background: #22303C; color: #fff; border-color: #22303C; }
+
+  .tabs { display: flex; gap: 6px; background: rgba(255,255,255,.7); border: 1px solid #E4EAEF; border-radius: 14px; padding: 5px; margin-bottom: 20px; }
+  .tab { flex: 1; border: none; background: transparent; border-radius: 10px; padding: 10px 0; font-size: 14px; font-weight: 600; color: #7A8894; }
+  .tab.active { background: #22303C; color: #fff; }
+
+  .rings-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ring-block { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .ring-label { font-size: 13px; font-weight: 600; color: #4A5A68; max-width: 150px; text-align: center; }
+  .ring-wrap { position: relative; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-big { font-family: Georgia, serif; font-weight: 600; line-height: 1; }
+  .ring-small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #7A8894; margin-top: 4px; }
+
+  .day-total { text-align: center; font-size: 14px; color: #7A8894; margin: 6px 0 12px; }
+  .week { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .week-day { text-align: center; }
+  .week-label { font-size: 11px; margin-top: 2px; color: #8FA0AE; }
+  .week-label.today { color: #22303C; font-weight: 700; }
+
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .card { display: flex; align-items: center; gap: 13px; background: #fff; border: 1.5px solid #E4EAEF; border-radius: 16px; padding: 13px 14px; transition: background .3s, border-color .3s; }
+  .card-count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #22303C; }
+  .card-body { flex: 1; min-width: 0; }
+  .card-name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-sub { font-size: 13px; color: #7A8894; margin-top: 2px; }
+  .name-input { width: 100%; font-size: 15px; font-weight: 600; border: 1px solid #CBD5DD; border-radius: 8px; padding: 7px 8px; color: #22303C; background: #F5F7F9; }
+  .target-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .target-label { font-size: 12px; color: #7A8894; }
+  .tiny-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #CBD5DD; background: #fff; font-size: 15px; line-height: 1; }
+  .feat-label { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #4A5A68; font-weight: 600; }
+  .delete-btn { margin-left: auto; border: none; background: transparent; color: #D14343; font-size: 13px; font-weight: 600; }
+  .steps { display: flex; gap: 6px; }
+  .step-btn { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #CBD5DD; background: #fff; font-size: 22px; line-height: 1; color: #22303C; transition: background .2s; }
+  .add-btn { margin-top: 14px; width: 100%; padding: 14px 0; border-radius: 14px; border: 1.5px dashed #B9C6D1; background: transparent; font-size: 14px; font-weight: 600; color: #7A8894; }
+  .footer { text-align: center; font-size: 12px; color: #A5B1BB; margin-top: 26px; }
+  .backup-row { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .backup-btn { border: 1px solid #CBD5DD; background: #fff; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 600; color: #4A5A68; }
+
+  .month-card { background: rgba(255,255,255,.88); border: 1.5px solid #E4EAEF; border-radius: 18px; padding: 18px 14px; margin-bottom: 22px; }
+  .month-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .month-title { font-family: Georgia, serif; font-size: 22px; font-weight: 600; }
+  .month-grade { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .month-stats { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .stat-pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 20px; }
+  .section-inner { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #7A8894; margin: 22px 0 12px; }
+  .habit-ring-grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .habit-ring-block { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100px; text-align: center; }
+  .habit-ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+  .habit-ring-name { font-size: 12.5px; font-weight: 600; color: #4A5A68; line-height: 1.25; }
+  .habit-ring-verdict { font-size: 11.5px; font-weight: 700; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-head { font-size: 11px; font-weight: 600; color: #8FA0AE; text-align: center; padding-bottom: 2px; }
+  .cal-cell { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  .legend { display: flex; align-items: center; gap: 5px; justify-content: center; margin-top: 14px; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .legend-txt { font-size: 11px; color: #7A8894; }
+  .section-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #7A8894; margin-bottom: 10px; }
+  .past-list { display: flex; flex-direction: column; gap: 10px; }
+  .past-row { display: flex; align-items: center; gap: 13px; background: rgba(255,255,255,.88); border: 1.5px solid #E4EAEF; border-radius: 16px; padding: 12px 14px; }
+  .past-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .past-name { font-weight: 600; font-size: 14px; }
+  .past-sub { font-size: 12.5px; margin-top: 1px; }
+  .bar-track { width: 80px; height: 8px; border-radius: 6px; background: #EEF1F6; overflow: hidden; flex-shrink: 0; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width .4s; }
+  .foot-note { text-align: center; font-size: 12px; color: #A5B1BB; margin-top: 24px; }
+
+  .slot-chips { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 170px; }
+  .slot-chip { border-radius: 14px; padding: 4px 9px; font-size: 11px; font-weight: 700; border: 1.5px solid #DDE4EA; background: #fff; color: #8FA0AE; }
+  .slot-chip.done { color: #fff; }
+  .slot-chip.next { border-style: dashed; color: #4A5A68; }
+
+  .tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,.9); border: 1.5px solid #E4EAEF; border-radius: 14px; padding: 12px 13px; margin-bottom: 16px; font-size: 13px; color: #4A5A68; line-height: 1.45; }
+  .tip-close { border: none; background: transparent; color: #8FA0AE; font-size: 17px; line-height: 1; padding: 0 2px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ================= data ================= */
+const DEFAULT_HABITS = [
+  { id: "h1", name: "Pray 5 times", target: 5, featured: true, slots: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] },
+  { id: "h2", name: "Meditation", target: 2, featured: true },
+  { id: "h3", name: "Deutsch podcast", target: 2, featured: false },
+  { id: "h4", name: "Apply for jobs", target: 1, featured: false },
+  { id: "h5", name: "Self analysis", target: 2, featured: false },
+];
+
+const HUES = [
+  { main: "#FFB020", soft: "#FFEBC7" },
+  { main: "#FF7A3C", soft: "#FFE0D0" },
+  { main: "#FF5D8F", soft: "#FFDCE7" },
+  { main: "#8B5CF6", soft: "#EADEFF" },
+  { main: "#3A86FF", soft: "#DBE8FF" },
+  { main: "#14B8A6", soft: "#D2F4EF" },
+  { main: "#84CC16", soft: "#E9F6CF" },
+];
+
+const clampPct = (p) => Math.min(Math.max(p, 0), 100);
+const gradeColor = (pct) => `hsl(${Math.round(clampPct(pct) * 1.25)}, 72%, 44%)`;
+const gradeSoft  = (pct) => `hsl(${Math.round(clampPct(pct) * 1.25)}, 65%, 92%)`;
+const gradeLabel = (pct) => pct >= 85 ? "Doing great" : pct >= 65 ? "Going well" : pct >= 40 ? "Keep pushing" : pct >= 15 ? "Falling behind" : "Not maintained";
+
+/* ================= dates ================= */
+const pad = (n) => String(n).padStart(2, "0");
+const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayKey = () => dateKey(new Date());
+const monthKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+
+/* ================= storage (localStorage) ================= */
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem("ht-" + key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem("ht-" + key, JSON.stringify(value)); }
+    catch (e) { console.error("save failed", e); }
+  },
+};
+
+/* ================= state ================= */
+let habits = store.get("config", null);
+if (!habits) { habits = DEFAULT_HABITS; store.set("config", habits); }
+habits = habits.map(h => Object.assign({ featured: false }, h));
+
+/* one-time migrations */
+const cfgV = store.get("cfg-version", 1);
+if (cfgV < 2) {
+  habits.forEach(h => {
+    if ((h.id === "h3" || h.id === "h5") && h.target === 1) h.target = 2;
+  });
+}
+if (cfgV < 3) {
+  habits.forEach(h => {
+    if (h.id === "h1" && !h.slots && h.target === 5) h.slots = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  });
+}
+if (cfgV < 3) { store.set("config", habits); store.set("cfg-version", 3); }
+
+let counts = store.get("log-" + todayKey(), { counts: {} }).counts || {};
+let editing = false;
+let page = "today";
+
+const dayPctOf = (v) => (typeof v === "number" ? v : (v && v.pct) || 0);
+
+/* For habits with named slots (like the 5 prayers), the day's value is an
+   array of true/false per slot, so any single prayer can be ticked on its own.
+   For simple habits it stays a plain number. */
+function countOf(h, cts) {
+  const v = cts[h.id];
+  if (Array.isArray(v)) return v.filter(Boolean).length;
+  return v || 0;
+}
+function slotDone(h, j, cts) {
+  const v = cts[h.id];
+  if (Array.isArray(v)) return !!v[j];
+  return (v || 0) > j;
+}
+function toSlotArray(h, cts) {
+  let v = cts[h.id];
+  if (!Array.isArray(v)) {
+    const n = v || 0;
+    v = Array.from({ length: h.target }, (_, j) => j < n);
+    cts[h.id] = v;
+  }
+  while (v.length < h.target) v.push(false);
+  return v;
+}
+/* convert any old numeric prayer count from earlier versions into ticks */
+habits.forEach(h => { if (h.slots && typeof counts[h.id] === "number") toSlotArray(h, counts); });
+
+function overallPct(hbs, cts) {
+  if (!hbs.length) return 0;
+  const f = hbs.map(h => Math.min(countOf(h, cts) / h.target, 1));
+  return Math.round(f.reduce((a, b) => a + b, 0) / hbs.length * 100);
+}
+
+function saveDay() {
+  store.set("log-" + todayKey(), { counts });
+  const mk = monthKey(new Date());
+  const rec = store.get("month-" + mk, { days: {} });
+  const perHabit = {};
+  habits.forEach(h => { perHabit[h.id] = Math.min(countOf(h, counts) / h.target, 1); });
+  rec.days = rec.days || {};
+  rec.days[todayKey()] = { pct: overallPct(habits, counts), h: perHabit };
+  store.set("month-" + mk, rec);
+}
+
+/* ================= svg helpers ================= */
+function polar(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+function arcPath(cx, cy, r, start, end) {
+  const span = Math.min(end - start, 359.9);
+  const [x1, y1] = polar(cx, cy, r, start);
+  const [x2, y2] = polar(cx, cy, r, start + span);
+  const large = span > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+function segRingSVG(segments, size, strokeW, centerTop, centerBottom, centerColor) {
+  const cx = size / 2, cy = size / 2, r = size / 2 - strokeW - 2;
+  const n = segments.length;
+  let inner = "";
+  if (n === 1) {
+    const s = segments[0];
+    inner += `<circle cx="${cx}" cy="${cy}" r="${r}" stroke="${s.soft}" stroke-width="${strokeW}" fill="none"/>`;
+    if (s.frac > 0.005) inner += `<path d="${arcPath(cx, cy, r, 0, 360 * Math.min(s.frac, 1))}" stroke="${s.main}" stroke-width="${strokeW}" fill="none" stroke-linecap="round"/>`;
+  } else {
+    const gap = Math.max(5, 26 / n);
+    const span = (360 - gap * n) / n;
+    segments.forEach((s, i) => {
+      const start = i * (span + gap);
+      inner += `<path d="${arcPath(cx, cy, r, start, start + span)}" stroke="${s.soft}" stroke-width="${strokeW}" fill="none" stroke-linecap="round"/>`;
+      if (s.frac > 0.02) inner += `<path d="${arcPath(cx, cy, r, start, start + span * Math.min(s.frac, 1))}" stroke="${s.main}" stroke-width="${strokeW}" fill="none" stroke-linecap="round"/>`;
+    });
+  }
+  return `<div class="ring-wrap" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${inner}</svg>
+    <div class="ring-center">
+      <span class="ring-big" style="font-size:${Math.round(size * 0.19)}px;color:${centerColor || "#22303C"}">${centerTop}</span>
+      ${centerBottom ? `<span class="ring-small">${centerBottom}</span>` : ""}
+    </div>
+  </div>`;
+}
+
+function miniRingSVG(frac, main, soft, size, strokeW, centerHTML) {
+  const r = size / 2 - strokeW;
+  const c = 2 * Math.PI * r;
+  return `<div class="ring-wrap" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${soft}" stroke-width="${strokeW}" fill="none"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${main}" stroke-width="${strokeW}" fill="none"
+        stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(frac, 1))}"
+        transform="rotate(-90 ${size/2} ${size/2})"/>
+    </svg>
+    ${centerHTML || ""}
+  </div>`;
+}
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const hueOf = (h) => HUES[habits.indexOf(h) % HUES.length];
+
+/* ================= today page ================= */
+function renderToday() {
+  const featured = habits.filter(h => h.featured);
+  const others = habits.filter(h => !h.featured);
+  const dayPct = overallPct(habits, counts);
+
+  let ringsHTML = featured.map(h => {
+    const count = countOf(h, counts);
+    const segs = Array.from({ length: h.target }, (_, j) => {
+      const c = HUES[(habits.indexOf(h) + j) % HUES.length];
+      return { frac: slotDone(h, j, counts) ? 1 : 0, main: c.main, soft: c.soft };
+    });
+    let chipsHTML = "";
+    if (h.slots && h.slots.length) {
+      chipsHTML = `<div class="slot-chips">` + Array.from({ length: h.target }, (_, j) => {
+        const label = esc(h.slots[j] || (j + 1));
+        const c = HUES[(habits.indexOf(h) + j) % HUES.length];
+        const done = slotDone(h, j, counts);
+        return `<button class="slot-chip ${done ? "done" : ""}"
+          data-action="slot" data-id="${h.id}" data-index="${j}"
+          style="${done ? `background:${c.main};border-color:${c.main}` : `border-color:${c.main};color:${c.main}`}">${done ? "✓ " : ""}${label}</button>`;
+      }).join("") + `</div>`;
+    }
+    return `<div class="ring-block">
+      ${segRingSVG(segs, 145, 12, `${count}/${h.target}`, count >= h.target ? "done ✓" : "today")}
+      <div class="ring-label">${esc(h.name)}</div>
+      ${chipsHTML}
+    </div>`;
+  }).join("");
+
+  if (others.length) {
+    const segs = others.map(h => ({ frac: countOf(h, counts) / h.target, main: hueOf(h).main, soft: hueOf(h).soft }));
+    ringsHTML += `<div class="ring-block">
+      ${segRingSVG(segs, 145, 12, overallPct(others, counts) + "%", "today")}
+      <div class="ring-label">Other habits</div>
+    </div>`;
+  }
+
+  /* week strip */
+  let weekHTML = "";
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = dateKey(d);
+    const isToday = i === 0;
+    let pct = 0;
+    if (isToday) pct = dayPct;
+    else {
+      const log = store.get("log-" + key, null);
+      if (log) pct = overallPct(habits, log.counts || {});
+    }
+    const main = isToday ? "#8B5CF6" : "#9AA8B5";
+    const soft = isToday ? "#EADEFF" : "#E7EBF0";
+    weekHTML += `<div class="week-day">
+      ${miniRingSVG(pct / 100, main, soft, 38, 5)}
+      <div class="week-label ${isToday ? "today" : ""}">${d.toLocaleDateString("en", { weekday: "short" }).slice(0, 2)}</div>
+    </div>`;
+  }
+
+  /* habit cards */
+  const cardsHTML = habits.map(h => {
+    const hue = hueOf(h);
+    const count = countOf(h, counts);
+    const done = count >= h.target;
+    const centerHTML = `<div class="card-count">${done ? "✓" : count + "/" + h.target}</div>`;
+    let subHTML;
+    if (done) subHTML = `<div class="card-sub">Complete</div>`;
+    else if (h.slots && h.slots.length) {
+      const remaining = Array.from({ length: h.target }, (_, j) => j)
+        .filter(j => !slotDone(h, j, counts))
+        .map(j => esc(h.slots[j] || (j + 1)));
+      subHTML = `<div class="card-sub">Remaining: ${remaining.join(", ")}</div>`;
+    } else {
+      subHTML = `<div class="card-sub">${(h.target - count)} more ${h.target - count === 1 ? "time" : "times"} today</div>`;
+    }
+    const body = editing
+      ? `<input class="name-input" data-id="${h.id}" value="${esc(h.name)}" maxlength="40">
+         <div class="target-row">
+           <span class="target-label">Per day</span>
+           <button class="tiny-btn" data-action="retarget" data-id="${h.id}" data-delta="-1">−</button>
+           <span style="font-weight:600;min-width:18px;text-align:center">${h.target}</span>
+           <button class="tiny-btn" data-action="retarget" data-id="${h.id}" data-delta="1">+</button>
+           <label class="feat-label"><input type="checkbox" data-action="feat" data-id="${h.id}" ${h.featured ? "checked" : ""}> Own circle</label>
+           <button class="delete-btn" data-action="delete" data-id="${h.id}">Delete</button>
+         </div>`
+      : `<div class="card-name">${esc(h.name)}</div>${subHTML}`;
+    /* slotted habits are ticked via their named chips, not +/− */
+    const steps = editing || (h.slots && h.slots.length) ? "" : `<div class="steps">
+      <button class="step-btn" data-action="bump" data-id="${h.id}" data-delta="-1" ${count === 0 ? 'disabled style="opacity:.35"' : ""}>−</button>
+      <button class="step-btn" data-action="bump" data-id="${h.id}" data-delta="1" ${done ? "disabled" : ""}
+        style="background:${done ? "#fff" : hue.main};color:${done ? hue.main : "#fff"};border-color:${hue.main}">+</button>
+    </div>`;
+    /* chips inside the card too, so prayers can be ticked even if not featured */
+    const cardChips = !editing && h.slots && h.slots.length
+      ? `<div class="slot-chips" style="max-width:none;justify-content:flex-start;margin-top:8px">` +
+        Array.from({ length: h.target }, (_, j) => {
+          const label = esc(h.slots[j] || (j + 1));
+          const c = HUES[(habits.indexOf(h) + j) % HUES.length];
+          const sDone = slotDone(h, j, counts);
+          return `<button class="slot-chip ${sDone ? "done" : ""}" data-action="slot" data-id="${h.id}" data-index="${j}"
+            style="${sDone ? `background:${c.main};border-color:${c.main}` : `border-color:${c.main};color:${c.main}`}">${sDone ? "✓ " : ""}${label}</button>`;
+        }).join("") + `</div>`
+      : "";
+    return `<div class="card" style="${done ? `background:${hue.soft};border-color:${hue.main}` : ""};flex-wrap:wrap">
+      <div style="position:relative;flex-shrink:0">${miniRingSVG(count / h.target, hue.main, hue.soft, 58, 7, centerHTML)}</div>
+      <div class="card-body">${body}${cardChips}</div>
+      ${steps}
+    </div>`;
+  }).join("");
+
+  const tipHTML = store.get("tip-dismissed", false) ? "" :
+    `<div class="tip">
+      <div style="flex:1"><strong>Put this on your home screen:</strong> tap Chrome's <strong>⋮</strong> menu (top right) → <strong>Add to Home screen</strong> → Add. It will open from its own icon like a normal app.</div>
+      <button class="tip-close" data-action="dismiss-tip" aria-label="Dismiss">✕</button>
+    </div>`;
+
+  return `
+    ${tipHTML}
+    <div class="rings-row">${ringsHTML}</div>
+    <div class="day-total">Day total <strong style="color:#22303C">${dayPct}%</strong></div>
+    <div class="week">${weekHTML}</div>
+    <div class="cards">${cardsHTML}</div>
+    ${editing ? `<button class="add-btn" data-action="add">+ Add a habit</button>` : ""}
+    <div class="backup-row">
+      <button class="backup-btn" data-action="export">⬇ Backup data</button>
+      <button class="backup-btn" data-action="import">⬆ Restore backup</button>
+    </div>
+    <div class="footer">Your progress is saved on this device automatically.</div>`;
+}
+
+/* ================= months page ================= */
+function renderMonths() {
+  const monthsData = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+    const key = monthKey(d);
+    const rec = store.get("month-" + key, null);
+    const days = (rec && rec.days) || {};
+    const vals = Object.values(days).map(dayPctOf);
+    const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+    monthsData.push({
+      key, days, avg,
+      tracked: vals.length,
+      full: vals.filter(v => v >= 100).length,
+      label: d.toLocaleDateString("en", { month: "long", year: "numeric" }),
+    });
+  }
+  const cur = monthsData[0];
+  const past = monthsData.slice(1);
+  const now = new Date();
+
+  /* per-habit grading */
+  const habitRings = habits.map(h => {
+    const fracs = [];
+    Object.values(cur.days).forEach(v => {
+      if (typeof v === "object" && v && v.h && v.h[h.id] !== undefined) fracs.push(Math.min(v.h[h.id], 1));
+    });
+    const tracked = fracs.length;
+    const pct = tracked ? Math.round(fracs.reduce((a, b) => a + b, 0) / tracked * 100) : 0;
+    const main = tracked ? gradeColor(pct) : "#C6CFD8";
+    const soft = tracked ? gradeSoft(pct) : "#EDF0F4";
+    return `<div class="habit-ring-block">
+      ${miniRingSVG(pct / 100, main, soft, 76, 9, `<div class="habit-ring-pct" style="color:${main}">${tracked ? pct + "%" : "—"}</div>`)}
+      <div class="habit-ring-name">${esc(h.name)}</div>
+      <div class="habit-ring-verdict" style="color:${main}">${tracked ? gradeLabel(pct) : "No data"}</div>
+    </div>`;
+  }).join("");
+
+  /* calendar */
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const firstDow = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7;
+  let calHTML = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="cal-head">${d}</div>`).join("");
+  for (let i = 0; i < firstDow; i++) calHTML += "<div></div>";
+  for (let d = 1; d <= daysInMonth; d++) {
+    const k = `${cur.key}-${pad(d)}`;
+    const rec = cur.days[k];
+    const pct = rec !== undefined ? dayPctOf(rec) : null;
+    const isToday = k === todayKey();
+    const future = d > now.getDate();
+    const bg = future ? "transparent" : pct === null ? "#EDF0F4" : gradeColor(pct);
+    const border = isToday ? "2px solid #22303C" : future ? "1.5px dashed #E0E6EC" : "none";
+    const color = (pct === null || future) ? "#8FA0AE" : "#fff";
+    calHTML += `<div class="cal-cell" title="${pct !== null ? pct + "%" : "no record"}" style="background:${bg};border:${border};color:${color}">${d}</div>`;
+  }
+
+  const legendHTML = `<div class="legend">
+    <span class="legend-txt">not good</span>
+    ${[0,20,40,60,80,100].map(p => `<span class="legend-dot" style="background:${gradeColor(p)}"></span>`).join("")}
+    <span class="legend-txt">good</span>
+  </div>`;
+
+  const pastHTML = past.map(m => {
+    const main = m.tracked ? gradeColor(m.avg) : "#C6CFD8";
+    const soft = m.tracked ? gradeSoft(m.avg) : "#EDF0F4";
+    return `<div class="past-row">
+      <div style="position:relative;flex-shrink:0">
+        ${miniRingSVG(m.avg / 100, main, soft, 52, 7, `<div class="past-pct" style="color:${main}">${m.tracked ? m.avg + "%" : "—"}</div>`)}
+      </div>
+      <div style="flex:1">
+        <div class="past-name">${m.label}</div>
+        <div class="past-sub" style="color:${m.tracked ? main : "#7A8894"};font-weight:${m.tracked ? 600 : 400}">
+          ${m.tracked === 0 ? "No records" : gradeLabel(m.avg) + " · " + m.tracked + " days · " + m.full + " perfect"}
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${m.avg}%;background:${main}"></div></div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="month-card">
+      <div class="month-head">
+        ${segRingSVG([{ frac: cur.avg / 100, main: gradeColor(cur.avg), soft: "#EDF0F4" }], 125, 12, cur.avg + "%", "avg", gradeColor(cur.avg))}
+        <div style="flex:1;min-width:170px">
+          <div class="month-title">${cur.label}</div>
+          <div class="month-grade" style="color:${gradeColor(cur.avg)}">${cur.tracked ? gradeLabel(cur.avg) : "No records yet"}</div>
+          <div class="month-stats">
+            <span class="stat-pill" style="background:#EADEFF;color:#6D3FD0">${cur.full} perfect ${cur.full === 1 ? "day" : "days"}</span>
+            <span class="stat-pill" style="background:#DBE8FF;color:#2563C9">${cur.tracked} tracked</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-inner">How each habit is going</div>
+      <div class="habit-ring-grid">${habitRings}</div>
+      ${legendHTML}
+      <div class="section-inner">Day by day</div>
+      <div class="cal-grid">${calHTML}</div>
+    </div>
+    <div class="section-label">Last 6 months</div>
+    <div class="past-list">${pastHTML}</div>
+    <div class="foot-note">Red means a habit needs attention; green means you're maintaining it well.</div>`;
+}
+
+/* ================= shell ================= */
+function render() {
+  const dateLabel = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("app").innerHTML = `
+    <div class="header">
+      <div>
+        <div class="eyebrow">${dateLabel}</div>
+        <h1>Daily rhythm</h1>
+      </div>
+      ${page === "today" ? `<button class="edit-btn ${editing ? "active" : ""}" data-action="edit-toggle">${editing ? "Done" : "Edit habits"}</button>` : ""}
+    </div>
+    <div class="tabs">
+      <button class="tab ${page === "today" ? "active" : ""}" data-action="tab" data-page="today">Today</button>
+      <button class="tab ${page === "months" ? "active" : ""}" data-action="tab" data-page="months">Months</button>
+    </div>
+    ${page === "today" ? renderToday() : renderMonths()}`;
+}
+
+/* ================= backup ================= */
+function exportBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("ht-")) data[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify({ app: "daily-rhythm", exported: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "daily-rhythm-backup-" + todayKey() + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importBackup() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json,.json";
+  input.onchange = () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || parsed.app !== "daily-rhythm" || !parsed.data) { alert("This doesn't look like a Daily Rhythm backup file."); return; }
+        if (!confirm("Restore this backup? It will replace the data currently on this device.")) return;
+        Object.keys(parsed.data).forEach(k => { if (k.startsWith("ht-")) localStorage.setItem(k, parsed.data[k]); });
+        habits = store.get("config", DEFAULT_HABITS).map(h => Object.assign({ featured: false }, h));
+        counts = store.get("log-" + todayKey(), { counts: {} }).counts || {};
+        render();
+        alert("Backup restored.");
+      } catch { alert("Couldn't read that file."); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+/* ================= events ================= */
+document.getElementById("app").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+
+  if (action === "tab") { page = btn.dataset.page; if (page === "months") editing = false; render(); }
+  else if (action === "edit-toggle") { editing = !editing; store.set("config", habits); render(); }
+  else if (action === "bump") {
+    const h = habits.find(x => x.id === id);
+    if (!h) return;
+    const delta = Number(btn.dataset.delta);
+    if (h.slots && h.slots.length) {
+      const arr = toSlotArray(h, counts);
+      if (delta > 0) { const j = arr.findIndex(v => !v); if (j !== -1) arr[j] = true; }
+      else { for (let j = arr.length - 1; j >= 0; j--) { if (arr[j]) { arr[j] = false; break; } } }
+    } else {
+      counts[id] = Math.max(0, Math.min((counts[id] || 0) + delta, h.target));
+    }
+    saveDay(); render();
+  }
+  else if (action === "retarget") {
+    const h = habits.find(x => x.id === id);
+    if (!h) return;
+    h.target = Math.max(1, Math.min(h.target + Number(btn.dataset.delta), 20));
+    store.set("config", habits); saveDay(); render();
+  }
+  else if (action === "delete") {
+    if (!confirm("Delete this habit?")) return;
+    habits = habits.filter(x => x.id !== id);
+    delete counts[id];
+    store.set("config", habits); saveDay(); render();
+  }
+  else if (action === "add") {
+    habits.push({ id: "h" + Date.now(), name: "New habit", target: 1, featured: false });
+    store.set("config", habits); saveDay(); render();
+    const inputs = document.querySelectorAll(".name-input");
+    if (inputs.length) { const last = inputs[inputs.length - 1]; last.focus(); last.select(); }
+  }
+  else if (action === "slot") {
+    const h = habits.find(x => x.id === id);
+    if (!h) return;
+    const idx = Number(btn.dataset.index);
+    const arr = toSlotArray(h, counts);
+    arr[idx] = !arr[idx];
+    saveDay(); render();
+  }
+  else if (action === "dismiss-tip") { store.set("tip-dismissed", true); render(); }
+  else if (action === "export") exportBackup();
+  else if (action === "import") importBackup();
+});
+
+document.getElementById("app").addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.classList && el.classList.contains("name-input")) {
+    const h = habits.find(x => x.id === el.dataset.id);
+    if (h) { h.name = el.value; store.set("config", habits); }
+  }
+});
+
+document.getElementById("app").addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.dataset && el.dataset.action === "feat") {
+    const h = habits.find(x => x.id === el.dataset.id);
+    if (h) { h.featured = el.checked; store.set("config", habits); render(); }
+  }
+});
+
+/* refresh at midnight so the counters reset visibly */
+setInterval(() => {
+  const currentLogged = store.get("log-" + todayKey(), null);
+  if (currentLogged === null && Object.keys(counts).length) {
+    counts = {};
+    render();
+  }
+}, 60000);
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+saveDay();
+render();
+</script>
+</body>
+</html>
